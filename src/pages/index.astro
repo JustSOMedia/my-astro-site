@@ -15,27 +15,99 @@ const { heading, intro, heroImage } = homeEntry!.data;
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
-			.hero-img {
-				width: 100%;
-				max-height: 420px;
-				object-fit: cover;
-				border-radius: 12px;
-				margin-bottom: 1.5rem;
+			.hero-card {
+				background-color: var(--bg-surface-alt);
+				border: 1px solid var(--border-subtle);
+				border-radius: 20px;
+				padding: 2.25rem;
+				display: grid;
+				grid-template-columns: 1.1fr 0.9fr;
+				gap: 2rem;
+				align-items: center;
+				margin-bottom: 2.5rem;
+				box-shadow: var(--box-shadow);
+			}
+			.hero-text h1 {
+				margin-bottom: 0.75rem;
 			}
 			.intro {
-				font-size: 1.25rem;
-				color: rgb(var(--gray));
+				font-size: 1.15rem;
+				color: var(--text-muted);
 				margin-bottom: 1.5rem;
+			}
+			.cta-group {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+			}
+			.btn-primary {
+				display: inline-block;
+				background-color: var(--accent);
+				color: var(--text-main);
+				font-weight: 600;
+				padding: 0.75rem 1.4rem;
+				border-radius: 999px;
+				text-decoration: none;
+				border: 1px solid rgba(38, 43, 32, 0.15);
+			}
+			.btn-primary:hover {
+				background-color: var(--accent-soft);
+				transform: translateY(-1px);
+			}
+			.btn-secondary {
+				display: inline-block;
+				background-color: var(--bg-primary);
+				color: var(--text-main);
+				font-weight: 500;
+				padding: 0.75rem 1.4rem;
+				border-radius: 999px;
+				text-decoration: none;
+				border: 1px solid var(--border-subtle);
+			}
+			.btn-secondary:hover {
+				background-color: var(--bg-surface);
+			}
+			.hero-img {
+				width: 100%;
+				height: 340px;
+				object-fit: cover;
+				border-radius: 14px;
+			}
+			.content-panel {
+				background-color: rgba(214, 207, 160, 0.35);
+				border: 1px solid var(--border-subtle);
+				border-radius: 16px;
+				padding: 2rem;
+			}
+			@media (max-width: 768px) {
+				.hero-card {
+					grid-template-columns: 1fr;
+					padding: 1.5rem;
+				}
+				.hero-img {
+					height: 240px;
+				}
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			{heroImage && <img class="hero-img" src={heroImage} alt={heading || ''} />}
-			<h1>{heading}</h1>
-			{intro && <p class="intro">{intro}</p>}
-			<Content />
+			<section class="hero-card">
+				<div class="hero-text">
+					<h1>{heading}</h1>
+					{intro && <p class="intro">{intro}</p>}
+					<div class="cta-group">
+						<a class="btn-primary" href="/blog">Read the Journal</a>
+						<a class="btn-secondary" href="/about">Our Story</a>
+					</div>
+				</div>
+				{heroImage && <img class="hero-img" src={heroImage} alt={heading || ''} />}
+			</section>
+
+			<section class="content-panel">
+				<Content />
+			</section>
 		</main>
 		<Footer />
 	</body>
