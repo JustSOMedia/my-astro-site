@@ -3,6 +3,44 @@ media:
   output: /uploads
 
 content:
+  - name: home
+    label: Homepage
+    type: file
+    path: src/content/pages/home.md
+    fields:
+      - name: heading
+        label: Main Heading
+        type: string
+        required: true
+      - name: intro
+        label: Intro Subtitle
+        type: text
+      - name: heroImage
+        label: Hero Image
+        type: image
+      - name: body
+        label: Page Content
+        type: rich-text
+
+  - name: about
+    label: About Page
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: description
+        label: SEO Description
+        type: text
+      - name: heroImage
+        label: Hero Image
+        type: image
+      - name: body
+        label: Page Content
+        type: rich-text
+
   - name: blog
     label: Blog Posts
     type: collection
@@ -25,6 +63,8 @@ content:
         label: Publish Date
         type: date
         required: true
+        options:
+          format: yyyy-MM-dd
       - name: heroImage
         label: Hero Image
         type: image
